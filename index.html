@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constellations</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="container">
+
+<div class="container">
+
+    <!-- SCREEN 1 -->
+    <div id="screen1" class="screen active">
+
+        <h1 class="fade">Signal detected.</h1>
+
+        <p class="fade delay1">
+            Searching for compatible star...
+        </p>
+
+        <p class="fade delay2">
+            Match found.
+        </p>
+
+        <button id="enterBtn">
+            ENTER
+        </button>
+
+    </div>
+
+
+    <!-- SCREEN 2 -->
+    <div id="screen2" class="screen">
+
+        <h2>THE FIRST COORDINATE</h2>
+
+        <div class="cipher">
+            19-20-1-18<br>
+            8-9-18-1-3-8-1-14-4<br>
+            13-1-18-7
+        </div>
+
+        <p>Decode the coordinates.</p>
+
+        <input
+            type="text"
+            id="answer1"
+            placeholder="Enter answer"
+        >
+
+        <button onclick="checkAnswer1()">
+            Submit
+        </button>
+
+        <p id="response1"></p>
+
+    </div>
+
+
+    <!-- SCREEN 3 -->
+    <div id="screen3" class="screen">
+
+        <h2>THE ARCHIVE</h2>
+
+        <p>
+            Some roads become permanent
+            even after the footsteps disappear.
+        </p>
+
+        <p>
+            What happened there?
+        </p>
+
+        <input
+            type="text"
+            id="answer2"
+            placeholder="Enter answer"
+        >
+
+        <button onclick="checkAnswer2()">
+            Submit
+        </button>
+
+        <p id="response2"></p>
+
+    </div>
+
+
+    <!-- SCREEN 4 -->
+    <div id="screen4" class="screen">
+
+        <h2>SHARED WORLD DETECTED</h2>
+
+        <p>ENTER WORLD NAME:</p>
+
+        <input
+            type="text"
+            id="answer3"
+            placeholder="Enter answer"
+        >
+
+        <button onclick="checkAnswer3()">
+            Submit
+        </button>
+
+        <p id="response3"></p>
+
+    </div>
+
+
+    <!-- SCREEN 5 -->
+    <div id="screen5" class="screen">
+
+        <h2>THE CONSTELLATION</h2>
+
+        <p>
+            Connect the stars that guide travelers.
+        </p>
+
+        <div class="stars-container">
+
+            <div class="star" onclick="tapStar('S')">
+                S
+            </div>
+
+            <div class="star" onclick="tapStar('T')">
+                T
+            </div>
+
+            <div class="star" onclick="tapStar('A')">
+                A
+            </div>
+
+            <div class="star" onclick="tapStar('R')">
+                R
+            </div>
+
+        </div>
+
+        <p id="starMessage"></p>
+
+    </div>
+
+
+    <!-- FINAL SCREEN -->
+    <div id="finalScreen" class="screen">
+
+        <h1 class="finalText" id="typewriter"></h1>
+
+            I can't promise to love you perfectly,
+            <br><br>
+
+            but I can promise to love you endlessly.
+            <br><br>
+
+            Even the stars burn,
+            <br>
+
+            but my love for you will remain.
+
+        </h1>
+
+        <p class="signature">
+            Forever yours.
+            <br>
+            Goodnight, Gobi.
+        </p>
+
+    </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+
+    <source src="assets/space.mp3" type="audio/mpeg">
+
+</audio>
+
+<script src="script.js"></script>
+
+<script>
+
+document
+.getElementById("enterBtn")
+.addEventListener("click", function() {
+
+    nextScreen(2);
+
+    document
+    .getElementById("bgMusic")
+    .play();
+
+});
+
+</script>
+
+</body>
+</html>
